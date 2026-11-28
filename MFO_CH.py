@@ -11,11 +11,6 @@ import Map
 
 def MFO_CH(objf, lb, ub, Dim, pop_size, Max_iter, ETC):
 
-    # Max_iteration=1000
-    # lb=-100
-    # ub=100
-    # dim=30
-    #N = 50  # Number of search agents
     if not isinstance(lb, list):
         lb = [lb] * Dim
     if not isinstance(ub, list):
@@ -28,22 +23,18 @@ def MFO_CH(objf, lb, ub, Dim, pop_size, Max_iter, ETC):
         Moth_pos[:, i] = numpy.array([Map.ImprovedCircleChaotic_map(Dim)]) * (ub[i] - lb[i]) + lb[i]
         
     Moth_fitness = numpy.full(pop_size, float("inf"))
-    # Moth_fitness=numpy.fell(float("inf"))
-
+    
     Convergence_curve = numpy.zeros(Max_iter)
 
     sorted_population = numpy.copy(Moth_pos)
     fitness_sorted = numpy.zeros(pop_size)
-    #####################
-    best_flames = numpy.copy(Moth_pos)
-    best_flame_fitness = numpy.zeros(pop_size)
-    ####################
+   
     double_population = numpy.zeros((2 * pop_size, Dim))
     double_fitness = numpy.zeros(2 * pop_size)
 
     double_sorted_population = numpy.zeros((2 * pop_size, Dim))
     double_fitness_sorted = numpy.zeros(2 * pop_size)
-    #########################
+   
     previous_population = numpy.zeros((pop_size, Dim))
     previous_fitness = numpy.zeros(pop_size)
 
